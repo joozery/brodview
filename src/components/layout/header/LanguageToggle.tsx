@@ -8,6 +8,7 @@ import s from "./Header.module.css";
 const labels: Record<Locale, { short: string; name: string }> = {
   en: { short: "EN", name: "English" },
   th: { short: "TH", name: "ภาษาไทย" },
+  zh: { short: "中文", name: "简体中文" },
 };
 
 /** Switches the `/[lang]` prefix of the current URL, keeping the page, hash and scroll position. */

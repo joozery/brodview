@@ -35,9 +35,8 @@ const en = {
     lead: "Premium pool villas by BroadView Properties — where comfort, privacy, and tropical living come together.",
     viewVillas: "View Our Villas",
     watchVideo: "Watch Video",
-    prevSlide: "Previous slide",
-    nextSlide: "Next slide",
-    slideAlts: ["Pool terrace at sunset in Phuket", "Infinity pool beside a lagoon", "Pool and Thai pavilion in a tropical garden"],
+    pauseVideo: "Pause background video",
+    playVideo: "Play background video",
   },
   about: {
     eyebrow: "About Us",

@@ -344,7 +344,7 @@
 .lang {
   position: relative;
   display: inline-grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   padding: 3px;
   border: 1px solid var(--bv-line);
   border-radius: 999px;
@@ -356,7 +356,7 @@
   top: 3px;
   bottom: 3px;
   left: 3px;
-  width: calc(50% - 3px);
+  width: calc((100% - 6px) / 3);
   border-radius: 999px;
   background: var(--bv-gold);
   box-shadow: 0 2px 8px rgba(155, 116, 36, 0.35);
@@ -365,6 +365,10 @@
 
 .lang[data-lang="th"] .langThumb {
   transform: translateX(100%);
+}
+
+.lang[data-lang="zh"] .langThumb {
+  transform: translateX(200%);
 }
 
 .langBtn {
@@ -523,7 +527,7 @@
   overflow-y: auto;
   background: var(--bv-cream);
   box-shadow: -20px 0 60px rgba(31, 26, 20, 0.2);
-  font-family: var(--font-geist-sans), var(--font-noto-sans-thai), system-ui, sans-serif;
+  font-family: var(--font-geist-sans), var(--font-noto-sans-thai), var(--font-noto-sans-sc), system-ui, sans-serif;
   color: var(--bv-ink);
 }
 
@@ -734,7 +738,8 @@
   }
 }
 
-:global(html[lang="th"]) .drawerLink {
+:global(html[lang="th"]) .drawerLink,
+:global(html[lang|="zh"]) .drawerLink {
   font-size: 24px;
   line-height: 1.5;
 }

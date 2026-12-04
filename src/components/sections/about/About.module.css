@@ -126,7 +126,8 @@
   flex-shrink: 0;
 }
 
-:global(html[lang="th"]) .featureTitle {
+:global(html[lang="th"]) .featureTitle,
+:global(html[lang|="zh"]) .featureTitle {
   font-size: 17px;
   line-height: 1.4;
   white-space: normal;

@@ -209,10 +209,13 @@
 
 /* Thai: no wide tracking, more line height */
 :global(html[lang="th"]) .bannerEyebrow,
-:global(html[lang="th"]) .groupLabel {
+:global(html[lang|="zh"]) .bannerEyebrow,
+:global(html[lang="th"]) .groupLabel,
+:global(html[lang|="zh"]) .groupLabel {
   letter-spacing: 0.04em;
 }
 
-:global(html[lang="th"]) .bannerTitle {
+:global(html[lang="th"]) .bannerTitle,
+:global(html[lang|="zh"]) .bannerTitle {
   line-height: 1.3;
 }

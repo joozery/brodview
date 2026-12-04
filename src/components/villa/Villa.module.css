@@ -768,16 +768,20 @@
   }
 }
 
-:global(html[lang="th"]) .heroTitle {
+:global(html[lang="th"]) .heroTitle,
+:global(html[lang|="zh"]) .heroTitle {
   line-height: 1.25;
 }
 
-:global(html[lang="th"]) .heroLocation {
+:global(html[lang="th"]) .heroLocation,
+:global(html[lang|="zh"]) .heroLocation {
   letter-spacing: 0.04em;
 }
 
 :global(html[lang="th"]) .bookingTitle,
-:global(html[lang="th"]) .otherName {
+:global(html[lang|="zh"]) .bookingTitle,
+:global(html[lang="th"]) .otherName,
+:global(html[lang|="zh"]) .otherName {
   line-height: 1.4;
 }
 

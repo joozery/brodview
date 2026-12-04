@@ -1,7 +1,10 @@
-export const locales = ["en", "th"] as const;
+export const locales = ["en", "th", "zh"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 export const LOCALE_COOKIE = "NEXT_LOCALE";
+
+/** BCP 47 tag for `<html lang>`: "zh" is Simplified Chinese. */
+export const htmlLang: Record<string, string> = { en: "en", th: "th", zh: "zh-Hans" };
 
 export const hasLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
 

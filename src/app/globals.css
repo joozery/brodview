@@ -32,11 +32,11 @@ a {
   --bv-green-2: #24463b;
   --bv-ink: #1f1a14;
   --bv-muted: #5f574c;
-  --bv-serif: var(--font-cormorant), var(--font-noto-sans-thai), Georgia, serif;
+  --bv-serif: var(--font-cormorant), var(--font-noto-sans-thai), var(--font-noto-sans-sc), Georgia, serif;
 }
 
 .radix-themes {
-  --default-font-family: var(--font-geist-sans), var(--font-noto-sans-thai), system-ui, sans-serif;
+  --default-font-family: var(--font-geist-sans), var(--font-noto-sans-thai), var(--font-noto-sans-sc), system-ui, sans-serif;
   --heading-font-family: var(--bv-serif);
   --code-font-family: var(--font-geist-mono), ui-monospace, monospace;
 
@@ -74,11 +74,14 @@ a {
 /* ---------- Thai typography ----------
    Thai has tall stacked vowels and tone marks: give lines more room, and drop the
    wide tracking and italics used for the Latin display type. */
-html[lang="th"] body {
+html[lang="th"] body,
+html[lang|="zh"] body {
   line-break: strict;
 }
 
 html[lang="th"] em,
-html[lang="th"] i {
+html[lang="th"] i,
+html[lang|="zh"] em,
+html[lang|="zh"] i {
   font-style: normal;
 }

@@ -71,16 +71,19 @@
   font-size: 12.5px;
 }
 
-:global(html[lang="th"]) .eyebrow {
+:global(html[lang="th"]) .eyebrow,
+:global(html[lang|="zh"]) .eyebrow {
   font-size: 12.5px;
   letter-spacing: 0.06em;
 }
 
-:global(html[lang="th"]) .title {
+:global(html[lang="th"]) .title,
+:global(html[lang|="zh"]) .title {
   font-size: clamp(28px, 3vw, 36px);
   line-height: 1.4;
 }
 
-:global(html[lang="th"]) .body {
+:global(html[lang="th"]) .body,
+:global(html[lang|="zh"]) .body {
   line-height: 1.8;
 }

@@ -25,7 +25,7 @@ const escapeHtml = (value: string) =>
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-const languageNames: Record<Locale, string> = { en: "English", th: "Thai" };
+const languageNames: Record<Locale, string> = { en: "English", th: "Thai", zh: "Chinese" };
 
 // The email goes to the villa team, so it stays in English; it notes the guest's site language.
 function buildMessage(b: BookingRequest, lang: Locale) {
