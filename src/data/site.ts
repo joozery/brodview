@@ -48,7 +48,8 @@ export const socials: { platform: SocialPlatform; label: string; href: string }[
 
 /* ---------- Hero ---------- */
 
-export const heroSlides = ["/images/hero-v2.webp", "/images/villa-2-v2.webp", "/images/villa-3-v2.webp"];
+// Muted loop cut from the unit tour video (logo intro/outro trimmed)
+export const heroVideo = { src: "/videos/hero.mp4", poster: "/videos/hero-poster.jpg" };
 
 /* ---------- About ---------- */
 

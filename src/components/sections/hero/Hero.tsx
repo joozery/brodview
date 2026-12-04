@@ -1,37 +1,46 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@radix-ui/themes";
-import { ArrowRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
-import { heroSlides } from "@/data/site";
+import { ArrowRight, Pause, Play } from "lucide-react";
+import { heroVideo } from "@/data/site";
 import { Eyebrow, PageContainer } from "@/components/ui";
 import { useI18n } from "@/i18n/I18nProvider";
 import s from "./Hero.module.css";
 
-const AUTOPLAY_MS = 7000;
-const pad = (n: number) => String(n).padStart(2, "0");
-
 export function Hero() {
   const { t } = useI18n();
-  const [index, setIndex] = useState(0);
-  const total = heroSlides.length;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
 
-  const go = useCallback((dir: 1 | -1) => setIndex((i) => (i + dir + total) % total), [total]);
-
-  // restart the timer whenever the slide changes (also after a manual click)
+  // people who ask for reduced motion get the still poster until they press play
   useEffect(() => {
-    const id = setInterval(() => go(1), AUTOPLAY_MS);
-    return () => clearInterval(id);
-  }, [go, index]);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) videoRef.current?.pause();
+  }, []);
+
+  const toggle = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) void video.play();
+    else video.pause();
+  };
 
   return (
     <section id="home" className={s.hero}>
-      {heroSlides.map((src, i) => (
-        <div key={src} className={i === index ? `${s.heroSlide} ${s.heroSlideActive}` : s.heroSlide} aria-hidden={i !== index}>
-          <Image src={src} alt={t.hero.slideAlts[i] ?? ""} fill priority={i === 0} sizes="100vw" />
-        </div>
-      ))}
+      <video
+        ref={videoRef}
+        className={s.heroVideo}
+        src={heroVideo.src}
+        poster={heroVideo.poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
       <div className={s.heroShade} />
 
       <PageContainer>
@@ -60,22 +69,15 @@ export function Hero() {
         </div>
       </PageContainer>
 
-      <div className={s.heroControls}>
-        <div className={s.heroCounter} aria-live="polite">
-          <div className={s.heroProgress}>
-            <span style={{ width: `${((index + 1) / total) * 100}%` }} />
-          </div>
-          {pad(index + 1)} / {pad(total)}
-        </div>
-        <div className={s.heroArrows}>
-          <button type="button" className={s.heroArrow} onClick={() => go(-1)} aria-label={t.hero.prevSlide}>
-            <ChevronLeft size={18} />
-          </button>
-          <button type="button" className={s.heroArrow} onClick={() => go(1)} aria-label={t.hero.nextSlide}>
-            <ChevronRight size={18} />
-          </button>
-        </div>
-      </div>
+      <button
+        type="button"
+        className={s.heroPause}
+        onClick={toggle}
+        aria-label={playing ? t.hero.pauseVideo : t.hero.playVideo}
+        aria-pressed={!playing}
+      >
+        {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
+      </button>
     </section>
   );
 }
