@@ -1,0 +1,147 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--bv-cream-2);
+  border-top: 1px solid var(--bv-line);
+  color: var(--bv-muted);
+  padding-top: 8px;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr 1fr 0.9fr;
+  padding: 40px 0 32px;
+}
+
+.footerCol {
+  padding: 4px 32px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.footerCol + .footerCol {
+  border-left: 1px solid var(--bv-line);
+}
+
+.footerCol:first-child {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 0;
+}
+
+.footerTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bv-ink);
+  margin: 0 0 8px;
+}
+
+.footerLinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footerLinks a::before {
+  content: "· ";
+}
+
+.footerLinks a:hover,
+.footerContact a:hover {
+  color: var(--bv-gold);
+}
+
+.footerContact {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footerContact li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footerContact svg {
+  color: var(--bv-gold);
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bv-gold);
+  color: #fff;
+  transition: background 0.2s;
+}
+
+.social:hover {
+  background: var(--bv-gold-dark);
+}
+
+.copyright {
+  border-top: 1px solid var(--bv-line);
+  padding: 14px 0 16px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--bv-muted);
+}
+
+@media (max-width: 1023px) {
+  .footerGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 0;
+    padding: 16px 0 24px;
+  }
+
+  .footerCol:nth-child(3) {
+    border-left: 0;
+  }
+
+  .footerCol:first-child {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 639px) {
+  .footerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .footerCol,
+  .footerCol:first-child {
+    padding: 0;
+  }
+
+  .footerCol + .footerCol {
+    border-left: 0;
+  }
+}
+
+.footerContact li.salesOffice {
+  align-items: flex-start;
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+.footerContact li svg {
+  flex: none;
+}
+
+.salesOffice svg {
+  margin-top: 3px;
+}

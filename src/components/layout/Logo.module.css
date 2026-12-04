@@ -1,0 +1,12 @@
+.logo {
+  display: inline-flex;
+  color: #b58937;
+  transition: color 0.3s ease;
+}
+
+.mark {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: url("/logo/broadview-logo.svg") center / contain no-repeat;
+  mask: url("/logo/broadview-logo.svg") center / contain no-repeat;
+}

@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Geist, Geist_Mono, Noto_Sans_Thai } from "next/font/google";
+import { Theme } from "@radix-ui/themes";
+import { contact } from "@/data/site";
+import { locales } from "@/i18n/config";
+import { getDictionary } from "@/i18n/server";
+import { I18nProvider } from "@/i18n/I18nProvider";
+import "@radix-ui/themes/styles.css";
+import "../globals.css";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const notoSansThai = Noto_Sans_Thai({
+  variable: "--font-noto-sans-thai",
+  subsets: ["thai", "latin"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang, t } = await getDictionary();
+  return {
+    metadataBase: new URL(contact.website),
+    title: t.meta.title,
+    description: t.meta.description,
+    alternates: {
+      canonical: `/${lang}`,
+      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
+    },
+  };
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
+  const { lang, t } = await getDictionary();
+
+  return (
+    <html
+      lang={lang}
+      className={`${geistSans.variable} ${geistMono.variable} ${notoSansThai.variable} ${cormorant.variable}`}
+      suppressHydrationWarning
+    >
+      <body>
+        <Theme accentColor="gold" grayColor="sand" radius="large" scaling="100%">
+          <I18nProvider lang={lang} dictionary={t}>
+            {children}
+          </I18nProvider>
+        </Theme>
+      </body>
+    </html>
+  );
+}

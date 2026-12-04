@@ -1,0 +1,49 @@
+"use server";
+
+import { headers } from "next/headers";
+import { contact } from "@/data/site";
+import { defaultLocale, fmt, hasLocale } from "@/i18n/config";
+import { dictionaries } from "@/i18n/dictionaries";
+import { sendBookingEmail } from "./email";
+import { isRateLimited } from "./rate-limit";
+import type { BookingField, BookingState } from "./types";
+import { validateBooking } from "./validate";
+
+const FIELDS: BookingField[] = ["name", "email", "phone", "checkIn", "checkOut", "guests", "villa", "message"];
+
+export async function submitBooking(_prev: BookingState, formData: FormData): Promise<BookingState> {
+  // root params aren't available in Server Actions, so the form sends its locale
+  const langValue = String(formData.get("lang") ?? "");
+  const lang = hasLocale(langValue) ? langValue : defaultLocale;
+  const m = dictionaries[lang].booking;
+
+  const values = Object.fromEntries(FIELDS.map((k) => [k, String(formData.get(k) ?? "").slice(0, 2000)]));
+
+  // Honeypot: real visitors never see or fill this field.
+  if (formData.get("website")) {
+    return { status: "success", message: fmt(m.success, { name: "", email: "" }) };
+  }
+
+  const validation = validateBooking(formData, m);
+  if (!validation.ok) return validation.state;
+  const booking = validation.data;
+
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  if (isRateLimited(ip)) {
+    return { status: "error", message: fmt(m.rateLimited, { email: contact.email }), values };
+  }
+
+  const result = await sendBookingEmail(booking, lang);
+  if (!result.ok) {
+    return { status: "error", message: fmt(m.sendFailed, { email: contact.email, phone: contact.phone }), values };
+  }
+
+  const firstName = booking.name.split(" ")[0];
+  return {
+    status: "success",
+    message: booking.villa
+      ? fmt(m.successVilla, { name: firstName, villa: booking.villa.name, email: booking.email })
+      : fmt(m.success, { name: firstName, email: booking.email }),
+  };
+}

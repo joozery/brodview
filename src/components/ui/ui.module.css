@@ -1,0 +1,86 @@
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--bv-ink);
+}
+
+.eyebrowLight {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.eyebrowLine::after {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: var(--bv-gold);
+}
+
+.title {
+  font-family: var(--bv-serif);
+  font-weight: 600;
+  font-size: clamp(30px, 3.4vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  margin: 0;
+  color: var(--bv-ink);
+}
+
+.accent {
+  font-style: italic;
+  color: var(--bv-gold);
+}
+
+.accentInk {
+  color: var(--bv-ink);
+}
+
+.body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--bv-muted);
+  margin: 0;
+}
+
+.outlineBtn {
+  --btn-color: var(--bv-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 22px;
+  border: 1.5px solid var(--btn-color);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--btn-color);
+  transition: background 0.2s, color 0.2s;
+  width: fit-content;
+}
+
+.outlineBtn:hover {
+  background: var(--btn-color);
+  color: #fff;
+}
+
+.bodySm {
+  font-size: 12.5px;
+}
+
+:global(html[lang="th"]) .eyebrow {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+}
+
+:global(html[lang="th"]) .title {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.4;
+}
+
+:global(html[lang="th"]) .body {
+  line-height: 1.8;
+}

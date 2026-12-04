@@ -1,0 +1,191 @@
+.hero {
+  position: relative;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f4e7df;
+}
+
+.heroSlide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  z-index: -2;
+}
+
+.heroSlideActive {
+  opacity: 1;
+}
+
+.heroSlide img {
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(14, 18, 16, 0.42) 0%, rgba(14, 18, 16, 0.18) 28%, rgba(14, 18, 16, 0.22) 62%, rgba(14, 18, 16, 0.5) 100%),
+    radial-gradient(ellipse 50% 55% at 50% 52%, rgba(14, 18, 16, 0.28) 0%, rgba(14, 18, 16, 0) 75%);
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 150px;
+  padding-bottom: 96px;
+  text-align: center;
+}
+
+.heroTitle {
+  font-family: var(--bv-serif);
+  font-weight: 600;
+  font-size: clamp(44px, 5.6vw, 68px);
+  line-height: 1.02;
+  margin: 18px 0 20px;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+}
+
+.heroTitle em {
+  display: block;
+  font-weight: 500;
+  color: #ead3a0;
+}
+
+.heroLead {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
+  margin: 0 0 28px;
+  max-width: 460px;
+}
+
+.heroButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ghostDarkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 22px 0 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
+}
+
+.ghostDarkBtn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.playDot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+
+.heroControls {
+  position: absolute;
+  right: 32px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.heroArrows {
+  display: flex;
+  gap: 10px;
+}
+
+.heroArrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(155, 116, 36, 0.55);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
+}
+
+.heroArrow:hover {
+  background: var(--bv-gold);
+}
+
+.heroCounter {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.heroProgress {
+  position: relative;
+  width: 110px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.heroProgress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #fff;
+  transition: width 0.4s ease;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 520px;
+  }
+
+  .heroShade {
+    background:
+      linear-gradient(180deg, rgba(14, 18, 16, 0.45) 0%, rgba(14, 18, 16, 0.3) 40%, rgba(14, 18, 16, 0.55) 100%);
+  }
+
+  .heroContent {
+    padding-top: 130px;
+  }
+
+  .heroControls {
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+
+  .heroArrows {
+    display: none;
+  }
+}
+
+:global(html[lang="th"]) .heroTitle {
+  font-size: clamp(36px, 4.6vw, 56px);
+  line-height: 1.35;
+}

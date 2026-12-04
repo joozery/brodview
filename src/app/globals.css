@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:root {
+  --bv-gold: #9b7424;
+  --bv-gold-dark: #7d5d1b;
+  --bv-gold-light: #c9a55e;
+  --bv-cream: #faf6ef;
+  --bv-cream-2: #f3ecdf;
+  --bv-line: rgba(155, 116, 36, 0.18);
+  --bv-green: #1c382f;
+  --bv-green-2: #24463b;
+  --bv-ink: #1f1a14;
+  --bv-muted: #5f574c;
+  --bv-serif: var(--font-cormorant), var(--font-noto-sans-thai), Georgia, serif;
+}
+
+.radix-themes {
+  --default-font-family: var(--font-geist-sans), var(--font-noto-sans-thai), system-ui, sans-serif;
+  --heading-font-family: var(--bv-serif);
+  --code-font-family: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Brand gold mapped onto Radix's "gold" accent scale */
+  --gold-1: #fdfbf6;
+  --gold-2: #faf5ea;
+  --gold-3: #f4ead3;
+  --gold-4: #eddfbf;
+  --gold-5: #e3d0a6;
+  --gold-6: #d6bd88;
+  --gold-7: #c6a564;
+  --gold-8: #b58f45;
+  --gold-9: #9b7424;
+  --gold-10: #8a661d;
+  --gold-11: #7a5a1a;
+  --gold-12: #3d2d0e;
+  --gold-a1: rgba(155, 116, 36, 0.02);
+  --gold-a2: rgba(155, 116, 36, 0.05);
+  --gold-a3: rgba(155, 116, 36, 0.1);
+  --gold-a4: rgba(155, 116, 36, 0.16);
+  --gold-a5: rgba(155, 116, 36, 0.24);
+  --gold-a6: rgba(155, 116, 36, 0.34);
+  --gold-a7: rgba(155, 116, 36, 0.48);
+  --gold-a8: rgba(155, 116, 36, 0.64);
+  --gold-a9: rgba(155, 116, 36, 0.96);
+  --gold-a10: rgba(138, 102, 29, 0.97);
+  --gold-a11: rgba(122, 90, 26, 0.98);
+  --gold-a12: rgba(61, 45, 14, 0.98);
+  --gold-contrast: #fff;
+
+  background: var(--bv-cream);
+  color: var(--bv-ink);
+}
+
+/* ---------- Thai typography ----------
+   Thai has tall stacked vowels and tone marks: give lines more room, and drop the
+   wide tracking and italics used for the Latin display type. */
+html[lang="th"] body {
+  line-break: strict;
+}
+
+html[lang="th"] em,
+html[lang="th"] i {
+  font-style: normal;
+}

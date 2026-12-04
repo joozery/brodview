@@ -1,0 +1,322 @@
+.villas {
+  background: #fff;
+  padding: 64px 0 64px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.counter {
+  margin-right: 8px;
+  font-family: var(--bv-serif);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--bv-gold);
+}
+
+.counter span {
+  font-size: 15px;
+  color: var(--bv-muted);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid var(--bv-gold);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--bv-gold);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.arrow:hover:not(:disabled) {
+  background: var(--bv-gold);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.villaTrack {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * 16px) / 3);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  padding: 6px 6px 32px;
+  margin: -6px -6px -20px;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+}
+
+/* while dragging with the mouse: follow the pointer exactly */
+.villaTrack[data-dragging] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+.villaTrack[data-dragging] .villaCard {
+  pointer-events: none;
+}
+
+.villaTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.villaCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--bv-line);
+  box-shadow: 0 10px 26px rgba(54, 40, 14, 0.07);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.villaCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(54, 40, 14, 0.12);
+}
+
+.villaImage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.villaImage img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.villaCard:hover .villaImage img {
+  transform: scale(1.05);
+}
+
+.guestsBadge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(20, 18, 14, 0.55);
+  backdrop-filter: blur(6px);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.villaBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px 18px;
+}
+
+/* stretched link covering the whole card */
+.cardLink {
+  color: inherit;
+}
+
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.villaCard:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--bv-gold);
+  outline-offset: 3px;
+}
+
+.villaTagline {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--bv-muted);
+}
+
+.villaName {
+  font-family: var(--bv-serif);
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.villaSpecs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 11.5px;
+  color: var(--bv-muted);
+}
+
+.villaSpecs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.villaFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.villaPrice {
+  font-size: 13px;
+  color: var(--bv-ink);
+}
+
+.villaPrice strong {
+  color: var(--bv-gold);
+  font-size: 15px;
+}
+
+.circleBtn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bv-gold);
+  color: var(--bv-gold);
+  transition: background 0.2s, color 0.2s;
+}
+
+.villaCard:hover .circleBtn {
+  background: var(--bv-gold);
+  color: #fff;
+}
+
+.circleBtn svg {
+  transition: transform 0.25s ease;
+}
+
+.villaCard:hover .circleBtn svg {
+  transform: translateX(2px);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(155, 116, 36, 0.28);
+  cursor: pointer;
+  transition: width 0.25s, background 0.25s;
+}
+
+.dotActive {
+  width: 22px;
+  background: var(--bv-gold);
+}
+
+@media (max-width: 1023px) {
+  .villaTrack {
+    grid-auto-columns: calc((100% - 16px) / 2);
+  }
+}
+
+@media (max-width: 639px) {
+  .villaTrack {
+    grid-auto-columns: 86%;
+  }
+
+  .counter {
+    display: none;
+  }
+
+  .arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .villaTrack {
+    scroll-behavior: auto;
+  }
+}
+
+.viewAllRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border: 1.5px solid var(--bv-gold);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--bv-gold);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.viewAll svg {
+  transition: transform 0.2s ease;
+}
+
+.viewAll:hover {
+  background: var(--bv-gold);
+  color: #fff;
+}
+
+.viewAll:hover svg {
+  transform: translateX(3px);
+}
