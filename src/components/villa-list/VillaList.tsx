@@ -9,16 +9,15 @@ import { fmt } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
 import s from "./VillaList.module.css";
 
-type Sort = "recommended" | "priceLow" | "priceHigh" | "size";
+type Sort = "recommended" | "size";
 
 const bedroomOptions = [...new Set(villas.map((v) => v.bedrooms))].sort((a, b) => a - b);
 const guestOptions = [...new Set(villas.map((v) => v.maxGuests))].sort((a, b) => a - b);
 // only offer controls that can actually change the list
 const showBedrooms = bedroomOptions.length > 1;
 const showGuests = guestOptions.length > 1;
-const canSortPrice = new Set(villas.map((v) => v.price)).size > 1;
 const canSortSize = villas.every((v) => v.size) && new Set(villas.map((v) => v.size)).size > 1;
-const showToolbar = showBedrooms || showGuests || canSortPrice || canSortSize;
+const showToolbar = showBedrooms || showGuests || canSortSize;
 
 export function VillaList() {
   const { t } = useI18n();
@@ -30,8 +29,6 @@ export function VillaList() {
   const list = useMemo(() => {
     const minGuests = guests === "any" ? 0 : Number(guests);
     const filtered = villas.filter((v) => (bedrooms === null || v.bedrooms === bedrooms) && v.maxGuests >= minGuests);
-    if (sort === "priceLow") return [...filtered].sort((a, b) => a.price - b.price);
-    if (sort === "priceHigh") return [...filtered].sort((a, b) => b.price - a.price);
     if (sort === "size") return [...filtered].sort((a, b) => (b.size ?? 0) - (a.size ?? 0));
     return filtered;
   }, [bedrooms, guests, sort]);
@@ -82,7 +79,7 @@ export function VillaList() {
         </div>
         )}
 
-        {(canSortPrice || canSortSize) && (
+        {canSortSize && (
         <div className={`${s.group} ${s.sortGroup}`}>
           <span className={s.groupLabel} id="sort-villas">
             {p.sort}
@@ -91,8 +88,6 @@ export function VillaList() {
             <Select.Trigger aria-labelledby="sort-villas" className={s.select} radius="full" />
             <Select.Content position="popper">
               <Select.Item value="recommended">{p.sortRecommended}</Select.Item>
-              {canSortPrice && <Select.Item value="priceLow">{p.sortPriceLow}</Select.Item>}
-              {canSortPrice && <Select.Item value="priceHigh">{p.sortPriceHigh}</Select.Item>}
               {canSortSize && <Select.Item value="size">{p.sortSize}</Select.Item>}
             </Select.Content>
           </Select.Root>

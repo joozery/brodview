@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { Button, Callout, Select, TextArea, TextField } from "@radix-ui/themes";
 import { AlertCircle, ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
-import { thb, villas, type Villa } from "@/data/villas";
+import { villas, type Villa } from "@/data/villas";
 import { submitBooking } from "@/lib/booking/actions";
 import { initialBookingState, type BookingField } from "@/lib/booking/types";
 import { fmt } from "@/i18n/config";
@@ -13,17 +13,9 @@ import s from "./BookingForm.module.css";
 type BookingFormProps = {
   /** Fixed villa (detail page). Without it the form shows a villa picker. */
   villa?: Villa;
-  /** "grid": compact two-column form; "stack": single column with phone, message and price summary */
+  /** "grid": compact two-column form; "stack": single column with phone and message */
   layout?: "grid" | "stack";
 };
-
-const DAY_MS = 86_400_000;
-
-function nightsBetween(checkIn: string, checkOut: string) {
-  if (!checkIn || !checkOut) return 0;
-  const n = Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / DAY_MS);
-  return n > 0 ? n : 0;
-}
 
 // Set the earliest selectable date when the picker is used, so no date is computed during render.
 function setMinToday(e: React.FocusEvent<HTMLInputElement> | React.PointerEvent<HTMLInputElement>) {
@@ -47,7 +39,6 @@ function BookingFormInner({ villa, layout = "stack", onReset }: BookingFormProps
   const [guests, setGuests] = useState(state.values?.guests ?? "");
   const [villaChoice, setVillaChoice] = useState(state.values?.villa ?? "");
 
-  const nights = nightsBetween(checkIn, checkOut);
   const maxGuests = villa?.maxGuests ?? 12;
   const errors = state.fieldErrors ?? {};
   const values = state.values ?? {};
@@ -218,24 +209,6 @@ function BookingFormInner({ villa, layout = "stack", onReset }: BookingFormProps
         </div>
       )}
 
-      {villa && (
-        <div className={`${s.summary} ${s.full}`} aria-live="polite">
-          {nights > 0 ? (
-            <>
-              <div className={s.summaryRow}>
-                <span>{fmt(nights === 1 ? f.priceLineOne : f.priceLine, { price: thb.format(villa.price), n: nights })}</span>
-                <span>฿{thb.format(villa.price * nights)}</span>
-              </div>
-              <div className={`${s.summaryRow} ${s.summaryTotal}`}>
-                <span>{f.estimatedTotal}</span>
-                <span>฿{thb.format(villa.price * nights)}</span>
-              </div>
-            </>
-          ) : (
-            <span className={s.summaryHint}>{f.chooseDates}</span>
-          )}
-        </div>
-      )}
 
       <Button type="submit" size="3" radius="full" loading={pending} className={`${s.submit} ${s.full}`}>
         {villa ? f.submitBook : f.submitInquiry} <ArrowRight size={16} />

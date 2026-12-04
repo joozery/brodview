@@ -1,4 +1,4 @@
-import { thb, type Villa } from "@/data/villas";
+import type { Villa } from "@/data/villas";
 import { getDictionary } from "@/i18n/server";
 import s from "./Villa.module.css";
 
@@ -8,7 +8,7 @@ export async function MobileBookBar({ villa }: { villa: Villa }) {
   return (
     <div className={s.mobileBar}>
       <span>
-        <strong>฿{thb.format(villa.price)}</strong> {t.villaPage.perNight}
+        <strong>{villa.name}</strong>
       </span>
       <a href="#booking" className={s.mobileBarBtn}>
         {t.villaPage.mobileBook}

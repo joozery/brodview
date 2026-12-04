@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bath, BedDouble, Ruler, Users } from "lucide-react";
-import { thb, type Villa } from "@/data/villas";
+import type { Villa } from "@/data/villas";
 import { fmt, localePath } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
 import s from "./Villas.module.css";
@@ -49,9 +49,7 @@ export function VillaCard({ villa }: { villa: Villa }) {
           )}
         </div>
         <div className={s.villaFooter}>
-          <span className={s.villaPrice}>
-            {c.from} <strong>฿{thb.format(villa.price)}</strong> {c.perNight}
-          </span>
+          <span className={s.villaPrice}>{c.viewDetails}</span>
           <span className={s.circleBtn} aria-hidden>
             <ArrowRight size={15} />
           </span>

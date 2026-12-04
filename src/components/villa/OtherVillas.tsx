@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BedDouble, Users } from "lucide-react";
-import { thb, villas } from "@/data/villas";
+import { villas } from "@/data/villas";
 import { Eyebrow, PageContainer, SectionTitle } from "@/components/ui";
 import { fmt, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/server";
@@ -35,9 +35,6 @@ export async function OtherVillas({ currentSlug }: { currentSlug: string }) {
                 <span className={s.otherName}>{v.name}</span>
                 <span className={s.otherMeta}>
                   <BedDouble size={14} /> {fmt(t.villaCard.bedrooms, { n: v.bedrooms })} <Users size={14} /> {fmt(t.villaCard.upTo, { n: v.maxGuests })}
-                </span>
-                <span className={s.otherPrice}>
-                  {t.villaCard.from} <strong>฿{thb.format(v.price)}</strong> {t.villaCard.perNight}
                 </span>
               </span>
             </Link>

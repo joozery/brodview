@@ -111,24 +111,6 @@
   font-size: 13px;
 }
 
-.heroPrice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: flex-end;
-  gap: 2px 6px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.heroPrice strong {
-  font-family: var(--bv-serif);
-  font-size: 34px;
-  font-weight: 600;
-  font-variant-numeric: lining-nums;
-  color: #fff;
-}
-
 /* ---------- Body layout ---------- */
 
 .body {
@@ -480,18 +462,11 @@
   color: var(--bv-ink);
 }
 
-.bookingPrice {
+.bookingLead {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--bv-muted);
-  white-space: nowrap;
-}
-
-.bookingPrice strong {
-  font-family: var(--bv-serif);
-  font-size: 20px;
-  font-variant-numeric: lining-nums;
-  color: var(--bv-gold);
+  text-align: right;
 }
 
 .bookingContact {
@@ -596,16 +571,6 @@
   margin-left: 10px;
 }
 
-.otherPrice {
-  font-size: 13px;
-  color: var(--bv-ink);
-}
-
-.otherPrice strong {
-  font-variant-numeric: lining-nums;
-  color: var(--bv-gold);
-}
-
 /* ---------- Mobile sticky bar ---------- */
 
 .mobileBar {
@@ -650,8 +615,7 @@
 
   .mobileBar strong {
     font-family: var(--bv-serif);
-    font-size: 22px;
-    font-variant-numeric: lining-nums;
+    font-size: 19px;
     color: var(--bv-ink);
   }
 
@@ -676,10 +640,6 @@
 
   .heroContent {
     padding: 120px 0 28px;
-  }
-
-  .heroPrice strong {
-    font-size: 28px;
   }
 
   .heroSpecs {
@@ -817,18 +777,4 @@
   .skeletonBlock {
     animation: none;
   }
-}
-
-.heroPrice small {
-  flex-basis: 100%;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.78);
-  text-align: right;
-}
-
-.bookingMonthly {
-  display: block;
-  margin-top: 2px;
-  font-size: 11.5px;
-  text-align: right;
 }

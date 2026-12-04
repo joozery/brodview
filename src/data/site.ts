@@ -16,7 +16,7 @@ import {
 
 /* ---------- Types ---------- */
 
-export { villas, getVilla, thb, amenityIcons, type Villa, type AmenityKey } from "./villas";
+export { villas, getVilla, amenityIcons, type Villa, type AmenityKey } from "./villas";
 
 export type SocialPlatform = "facebook" | "instagram" | "youtube" | "tiktok";
 

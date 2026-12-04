@@ -55,10 +55,6 @@ export type Villa = {
   /** Living area in m². The fact sheet only gives 129–179 m² for all units, so it's left out until confirmed. */
   size?: number;
   maxGuests: number;
-  /** Nightly rate in THB */
-  price: number;
-  /** Monthly rate in THB, utilities extra */
-  monthlyPrice?: number;
   amenities: AmenityKey[];
 };
 
@@ -82,8 +78,6 @@ export const villas: Villa[] = [
       bathrooms: 2,
       // TODO: confirm max guests per unit (assumed 2 per bedroom)
       maxGuests: 4,
-      price: 18000,
-      monthlyPrice: 160000,
       amenities: [...shared, "marinaView", "terrace", "kitchen", "washer", "ac", "tv", "bathtub"],
     },
     24,
@@ -96,8 +90,6 @@ export const villas: Villa[] = [
       bedrooms: 2,
       bathrooms: 2,
       maxGuests: 4,
-      price: 18000,
-      monthlyPrice: 160000,
       amenities: [...shared, "marinaView", "terrace", "kitchen", "ac", "tv", "bathtub"],
     },
     24,
@@ -110,8 +102,6 @@ export const villas: Villa[] = [
       bedrooms: 2,
       bathrooms: 2,
       maxGuests: 4,
-      price: 18000,
-      monthlyPrice: 160000,
       amenities: [...shared, "kitchen", "washer", "ac", "tv", "bathtub"],
     },
     21,
@@ -121,5 +111,3 @@ export const villas: Villa[] = [
 export function getVilla(slug: string) {
   return villas.find((v) => v.slug === slug);
 }
-
-export const thb = new Intl.NumberFormat("en-US");

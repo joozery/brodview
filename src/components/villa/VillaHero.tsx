@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Bath, BedDouble, ChevronRight, MapPin, Ruler, Users } from "lucide-react";
-import { thb, type Villa } from "@/data/villas";
+import type { Villa } from "@/data/villas";
 import { PageContainer } from "@/components/ui";
 import { fmt, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/server";
@@ -46,12 +46,6 @@ export async function VillaHero({ villa }: { villa: Villa }) {
                 </li>
               ))}
             </ul>
-            <div className={s.heroPrice}>
-              <span>{p.from}</span>
-              <strong>฿{thb.format(villa.price)}</strong>
-              <span>{p.perNight}</span>
-              {villa.monthlyPrice && <small>{fmt(p.monthly, { price: thb.format(villa.monthlyPrice) })}</small>}
-            </div>
           </div>
         </div>
       </PageContainer>

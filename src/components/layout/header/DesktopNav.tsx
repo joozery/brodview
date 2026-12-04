@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { NavigationMenu } from "radix-ui";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { navLinks, thb, villas } from "@/data/site";
+import { navLinks, villas } from "@/data/site";
 import { fmt, localePath } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
 import s from "./Header.module.css";
@@ -23,7 +23,7 @@ function VillasMegaMenu() {
               </span>
               <span className={s.megaName}>{v.name}</span>
               <span className={s.megaMeta}>
-                {fmt(t.mega.bedrooms, { n: v.bedrooms })} · {t.mega.from} <strong>฿{thb.format(v.price)}</strong>
+                {fmt(t.mega.bedrooms, { n: v.bedrooms })} · {fmt(t.villaCard.upTo, { n: v.maxGuests })}
               </span>
             </Link>
           </NavigationMenu.Link>

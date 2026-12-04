@@ -1,7 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 import { contact } from "@/data/site";
-import { thb, type Villa } from "@/data/villas";
-import { fmt } from "@/i18n/config";
+import type { Villa } from "@/data/villas";
 import { BookingForm } from "@/components/booking";
 import { getDictionary } from "@/i18n/server";
 import s from "./Villa.module.css";
@@ -14,12 +13,7 @@ export async function BookingCard({ villa }: { villa: Villa }) {
         <h2 id="booking-title" className={s.bookingTitle}>
           {t.villaPage.bookTitle}
         </h2>
-        <p className={s.bookingPrice}>
-          <strong>฿{thb.format(villa.price)}</strong> {t.villaPage.perNight}
-          {villa.monthlyPrice && (
-            <span className={s.bookingMonthly}>{fmt(t.villaPage.monthly, { price: thb.format(villa.monthlyPrice) })}</span>
-          )}
-        </p>
+        <p className={s.bookingLead}>{villa.name}</p>
       </div>
 
       <BookingForm villa={villa} layout="stack" />

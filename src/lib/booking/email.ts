@@ -1,5 +1,4 @@
 import nodemailer from "nodemailer";
-import { thb } from "@/data/villas";
 import type { Locale } from "@/i18n/config";
 import type { BookingRequest } from "./validate";
 
@@ -30,7 +29,6 @@ const languageNames: Record<Locale, string> = { en: "English", th: "Thai", zh: "
 // The email goes to the villa team, so it stays in English; it notes the guest's site language.
 function buildMessage(b: BookingRequest, lang: Locale) {
   const villaName = b.villa?.name ?? "Any villa";
-  const estimate = b.villa ? `฿${thb.format(b.villa.price * b.nights)} (฿${thb.format(b.villa.price)} × ${b.nights} nights)` : "—";
 
   const rows: [string, string][] = [
     ["Villa", villaName],
@@ -38,7 +36,6 @@ function buildMessage(b: BookingRequest, lang: Locale) {
     ["Check-out", formatDate(b.checkOut)],
     ["Nights", String(b.nights)],
     ["Guests", String(b.guests)],
-    ["Estimate", estimate],
     ["Name", b.name],
     ["Email", b.email],
     ["Phone", b.phone || "—"],
