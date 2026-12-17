@@ -27,35 +27,52 @@ const formatDate = (iso: string) =>
 const languageNames: Record<Locale, string> = { en: "English", th: "Thai", zh: "Chinese" };
 
 // The email goes to the villa team, so it stays in English; it notes the guest's site language.
-function buildMessage(b: BookingRequest, lang: Locale) {
+type FormKind = "contact" | "villa";
+
+function buildMessage(b: BookingRequest, lang: Locale, formKind: FormKind) {
   const villaName = b.villa?.name ?? "Any villa";
 
-  const rows: [string, string][] = [
-    ["Villa", villaName],
-    ["Check-in", formatDate(b.checkIn)],
-    ["Check-out", formatDate(b.checkOut)],
-    ["Nights", String(b.nights)],
-    ["Guests", String(b.guests)],
-    ["Name", b.name],
-    ["Email", b.email],
-    ["Phone", b.phone || "—"],
-    ["Language", languageNames[lang]],
-  ];
+  const rows: [string, string][] =
+    formKind === "contact"
+      ? [
+          ["Name", b.name],
+          ["Email", b.email],
+          ["Check-in", formatDate(b.checkIn)],
+          ["Check-out", formatDate(b.checkOut)],
+          ["Guests", String(b.guests)],
+          ["Villa", villaName],
+          ["Language", languageNames[lang]],
+        ]
+      : [
+          ["Villa", villaName],
+          ["Check-in", formatDate(b.checkIn)],
+          ["Check-out", formatDate(b.checkOut)],
+          ["Nights", String(b.nights)],
+          ["Guests", String(b.guests)],
+          ["Name", b.name],
+          ["Email", b.email],
+          ["Phone", b.phone || "—"],
+          ["Language", languageNames[lang]],
+        ];
 
-  const subject = `Booking request: ${villaName}, ${formatDate(b.checkIn)} – ${formatDate(b.checkOut)}`;
+  const subject = `${formKind === "villa" ? "Booking request" : "Contact request"}: ${villaName}, ${formatDate(b.checkIn)} – ${formatDate(b.checkOut)}`;
 
   const text = [
-    "New booking request from the BroadView website",
+    `${formKind === "villa" ? "New booking request" : "New contact request"} from the BroadView website`,
     "",
     ...rows.map(([k, v]) => `${k}: ${v}`),
     "",
-    "Message:",
-    b.message || "—",
+    ...(formKind === "villa" ? ["", "Message:", b.message || "—"] : []),
   ].join("\n");
+
+  const messageSection =
+    formKind === "villa"
+      ? `<h3 style="margin:20px 0 6px;color:#9b7424">Message</h3><p style="white-space:pre-wrap;margin:0">${escapeHtml(b.message || "—")}</p>`
+      : "";
 
   const html = `
   <div style="font-family:Arial,sans-serif;color:#1f1a14;max-width:560px">
-    <h2 style="color:#9b7424;margin:0 0 4px">New booking request</h2>
+    <h2 style="color:#9b7424;margin:0 0 4px">${formKind === "villa" ? "New booking request" : "New contact request"}</h2>
     <p style="margin:0 0 16px;color:#5f574c">Sent from the BroadView Properties website. Reply to this email to answer the guest.</p>
     <table style="border-collapse:collapse;width:100%">
       ${rows
@@ -65,8 +82,7 @@ function buildMessage(b: BookingRequest, lang: Locale) {
         )
         .join("")}
     </table>
-    <h3 style="margin:20px 0 6px;color:#9b7424">Message</h3>
-    <p style="white-space:pre-wrap;margin:0">${escapeHtml(b.message || "—")}</p>
+    ${messageSection}
   </div>`;
 
   return { subject, text, html };
@@ -74,8 +90,8 @@ function buildMessage(b: BookingRequest, lang: Locale) {
 
 export type SendResult = { ok: true; preview?: boolean } | { ok: false; reason: "not-configured" | "send-failed" };
 
-export async function sendBookingEmail(booking: BookingRequest, lang: Locale): Promise<SendResult> {
-  const message = buildMessage(booking, lang);
+export async function sendBookingEmail(booking: BookingRequest, lang: Locale, formKind: FormKind): Promise<SendResult> {
+  const message = buildMessage(booking, lang, formKind);
   const config = getConfig();
 
   if (!config) {

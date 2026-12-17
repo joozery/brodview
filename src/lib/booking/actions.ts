@@ -15,6 +15,7 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
   // root params aren't available in Server Actions, so the form sends its locale
   const langValue = String(formData.get("lang") ?? "");
   const lang = hasLocale(langValue) ? langValue : defaultLocale;
+  const formKind = formData.get("formKind") === "villa" ? "villa" : "contact";
   const m = dictionaries[lang].booking;
 
   const values = Object.fromEntries(FIELDS.map((k) => [k, String(formData.get(k) ?? "").slice(0, 2000)]));
@@ -34,7 +35,7 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
     return { status: "error", message: fmt(m.rateLimited, { email: contact.email }), values };
   }
 
-  const result = await sendBookingEmail(booking, lang);
+  const result = await sendBookingEmail(booking, lang, formKind);
   if (!result.ok) {
     return { status: "error", message: fmt(m.sendFailed, { email: contact.email, phone: contact.phone }), values };
   }

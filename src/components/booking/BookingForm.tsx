@@ -90,6 +90,7 @@ function BookingFormInner({ villa, layout = "stack", onReset }: BookingFormProps
         </label>
       </div>
       <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="formKind" value={villa ? "villa" : "contact"} />
       {villa && <input type="hidden" name="villa" value={villa.slug} />}
 
       {state.status === "error" && state.message && (
