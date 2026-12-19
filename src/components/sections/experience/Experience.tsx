@@ -4,13 +4,14 @@ import { experiences } from "@/data/site";
 import { Accent, BodyText, Eyebrow, OutlineLink, SectionTitle } from "@/components/ui";
 import { getDictionary } from "@/i18n/server";
 import s from "./Experience.module.css";
+import { asset } from "@/lib/assets";
 
 export async function Experience() {
   const { t } = await getDictionary();
   return (
     <section id="experience" className={s.experience}>
       <div className={s.experienceImage}>
-        <Image src="/images/lifestyle-v2.webp" alt={t.experience.imageAlt} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 34vw" />
+        <Image src={asset("/images/lifestyle-v2.webp")} alt={t.experience.imageAlt} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 34vw" />
       </div>
 
       <div className={s.experienceText}>

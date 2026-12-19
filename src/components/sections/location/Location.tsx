@@ -4,6 +4,7 @@ import { attractions, contact } from "@/data/site";
 import { BodyText, Eyebrow, OutlineLink, PageContainer, SectionTitle } from "@/components/ui";
 import { getDictionary } from "@/i18n/server";
 import s from "./Location.module.css";
+import { asset } from "@/lib/assets";
 
 const maxMinutes = Math.max(...attractions.map((a) => a.minutes));
 
@@ -32,7 +33,7 @@ export async function Location() {
         <div className={s.mapCard}>
           <div className={s.map}>
             <Image
-              src="/images/map-v2.webp"
+              src={asset("/images/map-v2.webp")}
               alt={t.location.mapAlt}
               fill
               sizes="(max-width: 1023px) 100vw, 1136px"

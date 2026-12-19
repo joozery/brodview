@@ -14,6 +14,7 @@ import {
   Wind,
   type LucideIcon,
 } from "lucide-react";
+import { asset } from "@/lib/assets";
 
 /* ---------- Amenities ---------- */
 
@@ -59,7 +60,7 @@ export type Villa = {
 };
 
 const photos = (slug: string, count: number) =>
-  Array.from({ length: count }, (_, i) => `/images/units/${slug}/${String(i + 1).padStart(2, "0")}.webp`);
+  Array.from({ length: count }, (_, i) => asset(`/images/units/${slug}/${String(i + 1).padStart(2, "0")}.webp`));
 
 const shared: AmenityKey[] = ["pool", "gym", "security", "parking", "wifi", "furnished"];
 

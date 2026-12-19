@@ -5,13 +5,14 @@ import { Eyebrow, PageContainer } from "@/components/ui";
 import { BookingForm } from "@/components/booking";
 import { getDictionary } from "@/i18n/server";
 import s from "./Inquiry.module.css";
+import { asset } from "@/lib/assets";
 
 export async function Inquiry() {
   const { t } = await getDictionary();
   return (
     <section id="contact" className={s.inquiry}>
       <div className={s.inquiryBg}>
-        <Image src="/images/inquiry-v2.webp" alt="" fill sizes="100vw" />
+        <Image src={asset("/images/inquiry-v2.webp")} alt="" fill sizes="100vw" />
       </div>
       <PageContainer>
         <div className={s.inquiryGrid}>

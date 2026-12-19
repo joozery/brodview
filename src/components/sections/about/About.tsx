@@ -4,6 +4,7 @@ import { aboutFeatures } from "@/data/site";
 import { BodyText, Eyebrow, OutlineLink, PageContainer, SectionTitle } from "@/components/ui";
 import { getDictionary } from "@/i18n/server";
 import s from "./About.module.css";
+import { asset } from "@/lib/assets";
 
 export async function About() {
   const { t } = await getDictionary();
@@ -26,7 +27,7 @@ export async function About() {
 
           <div className={s.aboutImage}>
             <div className={s.aboutImageInner}>
-              <Image src="/images/about-v2.webp" alt={t.about.imageAlt} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 30vw" />
+              <Image src={asset("/images/about-v2.webp")} alt={t.about.imageAlt} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 30vw" />
             </div>
           </div>
 

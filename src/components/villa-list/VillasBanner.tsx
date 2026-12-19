@@ -5,13 +5,14 @@ import { PageContainer } from "@/components/ui";
 import { localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/server";
 import s from "./VillaList.module.css";
+import { asset } from "@/lib/assets";
 
 export async function VillasBanner() {
   const { lang, t } = await getDictionary();
 
   return (
     <section className={s.banner}>
-      <Image src="/images/hero-v2.webp" alt="" fill priority sizes="100vw" className={s.bannerImage} />
+      <Image src={asset("/images/hero-v2.webp")} alt="" fill priority sizes="100vw" className={s.bannerImage} />
       <div className={s.bannerShade} />
       <PageContainer>
         <div className={s.bannerContent}>

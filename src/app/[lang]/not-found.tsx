@@ -6,6 +6,7 @@ import { Logo } from "@/components/layout/Logo";
 import { localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/server";
 import styles from "./not-found.module.css";
+import { asset } from "@/lib/assets";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
@@ -36,7 +37,7 @@ export default async function NotFound() {
         </div>
       </div>
       <div className={styles.photo}>
-        <Image src="/images/about-v2.webp" alt="" fill sizes="(max-width: 760px) 100vw, 50vw" />
+        <Image src={asset("/images/about-v2.webp")} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" />
       </div>
     </main>
   );

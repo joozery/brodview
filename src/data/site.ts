@@ -13,6 +13,7 @@ import {
   WavesLadder,
   Wifi,
 } from "lucide-react";
+import { asset } from "@/lib/assets";
 
 /* ---------- Types ---------- */
 
@@ -74,9 +75,9 @@ export const facilities = [
 /* ---------- Island experience ---------- */
 
 export const experiences = [
-  { key: "beach", image: "/images/exp-beach-v2.webp" },
-  { key: "dining", image: "/images/exp-dining-v2.webp" },
-  { key: "marina", image: "/images/exp-marina-v2.webp" },
+  { key: "beach", image: asset("/images/exp-beach-v2.webp") },
+  { key: "dining", image: asset("/images/exp-dining-v2.webp") },
+  { key: "marina", image: asset("/images/exp-marina-v2.webp") },
 ] as const;
 
 /* ---------- Location ---------- */

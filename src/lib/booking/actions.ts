@@ -5,6 +5,7 @@ import { contact } from "@/data/site";
 import { defaultLocale, fmt, hasLocale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
 import { sendBookingEmail } from "./email";
+import { saveBooking } from "./store";
 import { isRateLimited } from "./rate-limit";
 import type { BookingField, BookingState } from "./types";
 import { validateBooking } from "./validate";
@@ -35,8 +36,12 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
     return { status: "error", message: fmt(m.rateLimited, { email: contact.email }), values };
   }
 
-  const result = await sendBookingEmail(booking, lang, formKind);
-  if (!result.ok) {
+  // Save first so the request is kept even if the email fails; fail only if both fail.
+  const [saved, result] = await Promise.all([
+    saveBooking(booking, lang, ip),
+    sendBookingEmail(booking, lang, formKind),
+  ]);
+  if (!result.ok && !(saved.ok && !saved.skipped)) {
     return { status: "error", message: fmt(m.sendFailed, { email: contact.email, phone: contact.phone }), values };
   }
 
