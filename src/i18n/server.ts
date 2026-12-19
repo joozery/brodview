@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
+import { loadDictionary } from "@/lib/content/queries";
 import { hasLocale, type Locale } from "./config";
-import { dictionaries } from "./dictionaries";
 
 /** Current locale from the `[lang]` root segment (Server Components only). */
 export async function getLocale(): Promise<Locale> {
@@ -10,8 +10,8 @@ export async function getLocale(): Promise<Locale> {
   return value;
 }
 
-/** Dictionary for the current locale (Server Components only). */
+/** Dictionary for the current locale, with text edited in the admin panel (Server Components only). */
 export async function getDictionary() {
   const locale = await getLocale();
-  return { lang: locale, t: dictionaries[locale] };
+  return { lang: locale, t: await loadDictionary(locale) };
 }

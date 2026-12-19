@@ -1,12 +1,12 @@
 import { Mail, Phone } from "lucide-react";
-import { contact } from "@/data/site";
 import type { Villa } from "@/data/villas";
 import { BookingForm } from "@/components/booking";
 import { getDictionary } from "@/i18n/server";
+import { getContact } from "@/lib/content/queries";
 import s from "./Villa.module.css";
 
 export async function BookingCard({ villa }: { villa: Villa }) {
-  const { t } = await getDictionary();
+  const [{ t }, contact] = await Promise.all([getDictionary(), getContact()]);
   return (
     <aside id="booking" className={s.bookingCard} aria-labelledby="booking-title">
       <div className={s.bookingHead}>

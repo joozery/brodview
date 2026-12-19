@@ -17,7 +17,7 @@ import { asset } from "@/lib/assets";
 
 /* ---------- Types ---------- */
 
-export { villas, getVilla, amenityIcons, type Villa, type AmenityKey } from "./villas";
+export { villas, amenityIcons, type Villa, type AmenityKey } from "./villas";
 
 export type SocialPlatform = "facebook" | "instagram" | "youtube" | "tiktok";
 

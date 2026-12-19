@@ -1,9 +1,8 @@
 "use server";
 
 import { headers } from "next/headers";
-import { contact } from "@/data/site";
 import { defaultLocale, fmt, hasLocale } from "@/i18n/config";
-import { dictionaries } from "@/i18n/dictionaries";
+import { getContact, getVillas, loadDictionary } from "@/lib/content/queries";
 import { sendBookingEmail } from "./email";
 import { saveBooking } from "./store";
 import { isRateLimited } from "./rate-limit";
@@ -17,7 +16,8 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
   const langValue = String(formData.get("lang") ?? "");
   const lang = hasLocale(langValue) ? langValue : defaultLocale;
   const formKind = formData.get("formKind") === "villa" ? "villa" : "contact";
-  const m = dictionaries[lang].booking;
+  const [dict, villas, contact] = await Promise.all([loadDictionary(lang), getVillas(), getContact()]);
+  const m = dict.booking;
 
   const values = Object.fromEntries(FIELDS.map((k) => [k, String(formData.get(k) ?? "").slice(0, 2000)]));
 
@@ -26,7 +26,7 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
     return { status: "success", message: fmt(m.success, { name: "", email: "" }) };
   }
 
-  const validation = validateBooking(formData, m);
+  const validation = validateBooking(formData, m, villas);
   if (!validation.ok) return validation.state;
   const booking = validation.data;
 

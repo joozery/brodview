@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BedDouble, Users } from "lucide-react";
-import { villas } from "@/data/villas";
 import { Eyebrow, PageContainer, SectionTitle } from "@/components/ui";
 import { fmt, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/server";
+import { getVillas } from "@/lib/content/queries";
 import s from "./Villa.module.css";
 
 export async function OtherVillas({ currentSlug }: { currentSlug: string }) {
-  const { lang, t } = await getDictionary();
+  const [{ lang, t }, villas] = await Promise.all([getDictionary(), getVillas()]);
   const p = t.villaPage;
   const others = villas.filter((v) => v.slug !== currentSlug).slice(0, 3);
 

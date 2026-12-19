@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono, Noto_Sans_SC, Noto_Sans_Thai } from "next/font/google";
 import { Theme } from "@radix-ui/themes";
-import { contact } from "@/data/site";
 import { htmlLang, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/server";
 import { I18nProvider } from "@/i18n/I18nProvider";
+import { getContact, getVillas } from "@/lib/content/queries";
 import "@radix-ui/themes/styles.css";
 import "../globals.css";
 
@@ -35,7 +35,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { lang, t } = await getDictionary();
+  const [{ lang, t }, contact] = await Promise.all([getDictionary(), getContact()]);
   return {
     metadataBase: new URL(contact.website),
     title: t.meta.title,
@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
-  const { lang, t } = await getDictionary();
+  const [{ lang, t }, villas, contact] = await Promise.all([getDictionary(), getVillas(), getContact()]);
 
   return (
     <html
@@ -58,7 +58,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     >
       <body>
         <Theme accentColor="gold" grayColor="sand" radius="large" scaling="100%">
-          <I18nProvider lang={lang} dictionary={t}>
+          <I18nProvider lang={lang} t={t} villas={villas} contact={contact}>
             {children}
           </I18nProvider>
         </Theme>

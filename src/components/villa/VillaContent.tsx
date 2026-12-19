@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/ui";
-import { getVilla } from "@/data/villas";
+import { getVilla } from "@/lib/content/queries";
 import { BookingCard } from "./BookingCard";
 import { MobileBookBar } from "./MobileBookBar";
 import { OtherVillas } from "./OtherVillas";
@@ -11,7 +11,7 @@ import s from "./Villa.module.css";
 
 /** Everything on the villa page that depends on the URL slug. Rendered inside <Suspense>. */
 export async function VillaContent({ params }: { params: Promise<{ slug: string }> }) {
-  const villa = getVilla((await params).slug);
+  const villa = await getVilla((await params).slug);
   if (!villa) notFound();
 
   return (

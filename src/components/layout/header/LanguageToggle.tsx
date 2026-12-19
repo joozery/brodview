@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
 import s from "./Header.module.css";
@@ -14,12 +14,13 @@ const labels: Record<Locale, { short: string; name: string }> = {
 /** Switches the `/[lang]` prefix of the current URL, keeping the page, hash and scroll position. */
 export function LanguageToggle({ className }: { className?: string }) {
   const { lang, t } = useI18n();
-  const pathname = usePathname();
   const router = useRouter();
 
+  // Read the path on click instead of with usePathname(): the hook would make the header
+  // dynamic and break regenerating villa pages after an admin edit.
   const switchTo = (next: Locale) => {
     if (next === lang) return;
-    const rest = pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "");
+    const rest = window.location.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "");
     router.replace(`/${next}${rest}${window.location.hash}`, { scroll: false });
   };
 

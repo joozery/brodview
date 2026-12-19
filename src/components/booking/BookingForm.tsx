@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { Button, Callout, Select, TextArea, TextField } from "@radix-ui/themes";
 import { AlertCircle, ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
-import { villas, type Villa } from "@/data/villas";
+import type { Villa } from "@/data/villas";
 import { submitBooking } from "@/lib/booking/actions";
 import { initialBookingState, type BookingField } from "@/lib/booking/types";
 import { fmt } from "@/i18n/config";
@@ -30,7 +30,7 @@ export function BookingForm(props: BookingFormProps) {
 }
 
 function BookingFormInner({ villa, layout = "stack", onReset }: BookingFormProps & { onReset: () => void }) {
-  const { lang, t } = useI18n();
+  const { lang, t, villas } = useI18n();
   const f = t.form;
   const [state, formAction, pending] = useActionState(submitBooking, initialBookingState);
   const [checkIn, setCheckIn] = useState(state.values?.checkIn ?? "");

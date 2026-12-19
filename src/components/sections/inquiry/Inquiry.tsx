@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
-import { contact } from "@/data/site";
 import { Eyebrow, PageContainer } from "@/components/ui";
 import { BookingForm } from "@/components/booking";
 import { getDictionary } from "@/i18n/server";
+import { getContact } from "@/lib/content/queries";
 import s from "./Inquiry.module.css";
 import { asset } from "@/lib/assets";
 
 export async function Inquiry() {
-  const { t } = await getDictionary();
+  const [{ t }, contact] = await Promise.all([getDictionary(), getContact()]);
   return (
     <section id="contact" className={s.inquiry}>
       <div className={s.inquiryBg}>

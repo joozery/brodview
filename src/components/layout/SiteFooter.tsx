@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { Building2, Mail, MapPin, Phone } from "lucide-react";
-import { contact, navLinks, socials } from "@/data/site";
+import { navLinks } from "@/data/site";
 import { PageContainer } from "@/components/ui";
 import { localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/server";
+import { getContact, getSettings } from "@/lib/content/queries";
 import { Logo } from "./Logo";
 import { SocialIcon } from "./SocialIcon";
 import s from "./SiteFooter.module.css";
 
 export async function SiteFooter() {
-  const { lang, t } = await getDictionary();
+  const [{ lang, t }, contact, { socials }] = await Promise.all([getDictionary(), getContact(), getSettings()]);
   return (
     <footer className={s.footer}>
       <PageContainer>

@@ -69,6 +69,7 @@ const unit = (v: Omit<Villa, "image" | "gallery">, photoCount: number): Villa =>
   return { ...v, image, gallery };
 };
 
+/** Built-in villas: the starting content until villas are edited in the admin panel (see lib/content). */
 export const villas: Villa[] = [
   unit(
     {
@@ -109,6 +110,3 @@ export const villas: Villa[] = [
   ),
 ];
 
-export function getVilla(slug: string) {
-  return villas.find((v) => v.slug === slug);
-}

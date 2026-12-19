@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { villas } from "@/data/villas";
 import { Eyebrow, PageContainer, SectionTitle } from "@/components/ui";
 import { fmt, localePath } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -11,7 +10,7 @@ import { VillaCard } from "./VillaCard";
 import s from "./Villas.module.css";
 
 export function Villas() {
-  const { lang, t } = useI18n();
+  const { lang, t, villas } = useI18n();
   const carousel = useCarousel(villas.length);
 
   return (

@@ -2,16 +2,16 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/layout";
 import { VillaContent, VillaSkeleton } from "@/components/villa";
-import { getVilla, villas } from "@/data/villas";
+import { getVilla, getVillas } from "@/lib/content/queries";
 import { fmt, locales, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/server";
 
-export function generateStaticParams() {
-  return villas.map((v) => ({ slug: v.slug }));
+export async function generateStaticParams() {
+  return (await getVillas()).map((v) => ({ slug: v.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/villas/[slug]">): Promise<Metadata> {
-  const villa = getVilla((await params).slug);
+  const villa = await getVilla((await params).slug);
   if (!villa) return {};
   const { lang, t } = await getDictionary();
   const copy = t.villas[villa.slug];

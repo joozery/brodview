@@ -1,4 +1,4 @@
-import { getVilla, type Villa } from "@/data/villas";
+import type { Villa } from "@/data/villas";
 import { fmt } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { BookingField, BookingState } from "./types";
@@ -33,6 +33,7 @@ function parseDate(value: string) {
 export function validateBooking(
   formData: FormData,
   m: Dictionary["booking"],
+  villas: Villa[],
 ): { ok: true; data: BookingRequest } | { ok: false; state: BookingState } {
   const values = {
     name: str(formData, "name", 100),
@@ -51,7 +52,7 @@ export function validateBooking(
   if (!EMAIL_RE.test(values.email)) errors.email = m.emailInvalid;
   if (values.phone && !/^[+\d][\d\s()-]{5,}$/.test(values.phone)) errors.phone = m.phoneInvalid;
 
-  const villa = values.villa ? getVilla(values.villa) : undefined;
+  const villa = values.villa ? villas.find((v) => v.slug === values.villa) : undefined;
   if (values.villa && !villa) errors.villa = m.villaInvalid;
 
   // compare against "yesterday" in UTC so guests in any time zone can pick their local today

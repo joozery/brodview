@@ -1,0 +1,485 @@
+/* ---------- Shell ---------- */
+
+.shell {
+  --sidebar-w: 264px;
+  --header-h: 64px;
+  min-height: 100dvh;
+}
+
+.shell[data-collapsed="true"] {
+  --sidebar-w: 76px;
+}
+
+/* the sidebar is fixed, so the content column leaves room for it */
+.content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+  margin-left: var(--sidebar-w);
+  transition: margin-left 0.2s ease;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  padding: 28px 36px 64px;
+}
+
+/* ---------- Sidebar ---------- */
+
+/* fixed, not sticky: it never scrolls with the page, whatever the page height or browser */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-w);
+  overflow: hidden;
+  transition: width 0.2s ease;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(214, 170, 82, 0.12), transparent 60%),
+    #1b1916;
+  color: #d9d1c3;
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 22px 18px 18px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* /public/logo/broadview-logo.svg is 318.75 × 212.75 */
+.logo {
+  display: block;
+  width: 126px;
+  aspect-ratio: 318.75 / 212.75;
+  background: linear-gradient(160deg, #f0d08f, #c39443 55%, #a9792c);
+  -webkit-mask: url("/logo/broadview-logo.svg") center / contain no-repeat;
+  mask: url("/logo/broadview-logo.svg") center / contain no-repeat;
+}
+
+.brandCaption {
+  padding: 3px 10px;
+  border: 1px solid rgba(226, 182, 95, 0.25);
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #c9b48a;
+  white-space: nowrap;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+}
+
+.group + .group {
+  margin-top: 18px;
+}
+
+.groupLabel {
+  margin: 0 0 6px;
+  padding: 0 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7f7667;
+  white-space: nowrap;
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #cfc6b6;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.navLink + .navLink {
+  margin-top: 2px;
+}
+
+.navLink svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.navLink:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.navLink[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(214, 170, 82, 0.22), rgba(214, 170, 82, 0.06));
+  color: #f3d491;
+}
+
+.navLink[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: -12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #e2b65f;
+}
+
+.navLink[aria-current="page"] svg {
+  opacity: 1;
+}
+
+.count {
+  margin-left: auto;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #e2b65f;
+  color: #1b1916;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.sidebarFoot {
+  flex-shrink: 0;
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.collapseBtn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #a69c8b;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.collapseBtn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.collapseBtn:focus-visible,
+.navLink:focus-visible {
+  outline: 2px solid #e2b65f;
+  outline-offset: -2px;
+}
+
+/* collapsed: icons only */
+.shell[data-collapsed="true"] .brand {
+  height: var(--header-h);
+  padding: 0;
+}
+
+/* crop the logo to the palm tree (top centre of the artwork) */
+.shell[data-collapsed="true"] .logo {
+  width: 40px;
+  height: 40px;
+  aspect-ratio: auto;
+  /* at 110px wide the palm sits ~47–83px from the left, top 38px */
+  -webkit-mask-size: 110px auto;
+  mask-size: 110px auto;
+  -webkit-mask-position: -45px 1px;
+  mask-position: -45px 1px;
+}
+
+.shell[data-collapsed="true"] .brandCaption,
+.shell[data-collapsed="true"] .groupLabel,
+.shell[data-collapsed="true"] .label {
+  display: none;
+}
+
+.shell[data-collapsed="true"] .navLink,
+.shell[data-collapsed="true"] .collapseBtn {
+  justify-content: center;
+  padding: 0;
+}
+
+.shell[data-collapsed="true"] .count {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.shell[data-collapsed="true"] .group + .group {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--header-h);
+  padding: 0 36px;
+  background: rgba(247, 245, 241, 0.85);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--adm-border);
+}
+
+.menuBtn {
+  display: none;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--adm-muted);
+}
+
+.crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.crumbs a {
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--adm-ink);
+}
+
+.crumbs [aria-current="page"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--adm-ink);
+  font-weight: 500;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.iconLink {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: #5f574c;
+  text-decoration: none;
+}
+
+.iconLink:hover {
+  background: #ece6db;
+  color: var(--adm-ink);
+}
+
+.dot {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border: 2px solid var(--adm-bg);
+  border-radius: 999px;
+  background: #d9483b;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 6px;
+  background: var(--adm-border);
+}
+
+.userBtn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.userBtn:hover,
+.userBtn[data-state="open"] {
+  background: #ece6db;
+}
+
+.userBtn:focus-visible {
+  outline: 2px solid var(--adm-gold);
+}
+
+.userText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.userText strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.userText span {
+  font-size: 11.5px;
+  color: var(--adm-muted);
+}
+
+/* ---------- Mobile: sidebar becomes a drawer ---------- */
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .shell,
+  .shell[data-collapsed="true"] {
+    --sidebar-w: 280px;
+  }
+
+  .content {
+    margin-left: 0;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .shell[data-open="true"] .sidebar {
+    transform: none;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: block;
+    background: rgba(20, 18, 15, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .shell[data-open="true"] .backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* the drawer always shows labels, even if the desktop sidebar was collapsed */
+  .shell[data-collapsed="true"] .brand {
+    height: auto;
+    padding: 22px 18px 18px;
+  }
+
+  .shell[data-collapsed="true"] .logo {
+    width: 126px;
+    height: auto;
+    aspect-ratio: 318.75 / 212.75;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+
+  .shell[data-collapsed="true"] .brandCaption,
+  .shell[data-collapsed="true"] .groupLabel,
+  .shell[data-collapsed="true"] .label {
+    display: revert;
+  }
+
+  .shell[data-collapsed="true"] .navLink {
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+
+  .shell[data-collapsed="true"] .count {
+    position: static;
+  }
+
+  .sidebarFoot {
+    display: none;
+  }
+
+  .header {
+    padding: 0 12px;
+  }
+
+  .menuBtn {
+    display: grid;
+  }
+
+  .userText,
+  .hideSmall {
+    display: none;
+  }
+
+  .main {
+    padding: 20px 16px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .sidebar,
+  .backdrop {
+    transition: none;
+  }
+}

@@ -5,13 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { NavigationMenu } from "radix-ui";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { navLinks, villas } from "@/data/site";
+import { navLinks } from "@/data/site";
 import { fmt, localePath } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
 import s from "./Header.module.css";
 
 function VillasMegaMenu() {
-  const { lang, t } = useI18n();
+  const { lang, t, villas } = useI18n();
   return (
     <NavigationMenu.Content className={s.mega}>
       <div className={s.megaGrid}>

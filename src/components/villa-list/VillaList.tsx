@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { Select } from "@radix-ui/themes";
 import { SearchX } from "lucide-react";
-import { villas } from "@/data/villas";
 import { VillaCard } from "@/components/sections/villas/VillaCard";
 import { fmt } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -11,16 +10,15 @@ import s from "./VillaList.module.css";
 
 type Sort = "recommended" | "size";
 
-const bedroomOptions = [...new Set(villas.map((v) => v.bedrooms))].sort((a, b) => a - b);
-const guestOptions = [...new Set(villas.map((v) => v.maxGuests))].sort((a, b) => a - b);
-// only offer controls that can actually change the list
-const showBedrooms = bedroomOptions.length > 1;
-const showGuests = guestOptions.length > 1;
-const canSortSize = villas.every((v) => v.size) && new Set(villas.map((v) => v.size)).size > 1;
-const showToolbar = showBedrooms || showGuests || canSortSize;
-
 export function VillaList() {
-  const { t } = useI18n();
+  const { t, villas } = useI18n();
+  const bedroomOptions = [...new Set(villas.map((v) => v.bedrooms))].sort((a, b) => a - b);
+  const guestOptions = [...new Set(villas.map((v) => v.maxGuests))].sort((a, b) => a - b);
+  // only offer controls that can actually change the list
+  const showBedrooms = bedroomOptions.length > 1;
+  const showGuests = guestOptions.length > 1;
+  const canSortSize = villas.every((v) => v.size) && new Set(villas.map((v) => v.size)).size > 1;
+  const showToolbar = showBedrooms || showGuests || canSortSize;
   const p = t.villasPage;
   const [bedrooms, setBedrooms] = useState<number | null>(null);
   const [guests, setGuests] = useState("any");
@@ -31,7 +29,7 @@ export function VillaList() {
     const filtered = villas.filter((v) => (bedrooms === null || v.bedrooms === bedrooms) && v.maxGuests >= minGuests);
     if (sort === "size") return [...filtered].sort((a, b) => (b.size ?? 0) - (a.size ?? 0));
     return filtered;
-  }, [bedrooms, guests, sort]);
+  }, [villas, bedrooms, guests, sort]);
 
   const reset = () => {
     setBedrooms(null);

@@ -1,0 +1,28 @@
+:root {
+  --adm-sidebar-w: 240px;
+  --adm-bg: #f7f5f1;
+  --adm-surface: #ffffff;
+  --adm-border: #e8e2d8;
+  --adm-ink: #2b2720;
+  --adm-muted: #7a7266;
+  --adm-gold: #9b7424;
+}
+
+.radix-themes {
+  --default-font-family: var(--font-geist-sans), var(--font-noto-sans-thai), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--adm-bg);
+  color: var(--adm-ink);
+}
+
+a {
+  color: inherit;
+}

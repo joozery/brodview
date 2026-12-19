@@ -30,7 +30,7 @@ const languageNames: Record<Locale, string> = { en: "English", th: "Thai", zh: "
 type FormKind = "contact" | "villa";
 
 function buildMessage(b: BookingRequest, lang: Locale, formKind: FormKind) {
-  const villaName = b.villa?.name ?? "Any villa";
+  const unitName = b.villa?.name ?? "Any unit";
 
   const rows: [string, string][] =
     formKind === "contact"
@@ -40,11 +40,11 @@ function buildMessage(b: BookingRequest, lang: Locale, formKind: FormKind) {
           ["Check-in", formatDate(b.checkIn)],
           ["Check-out", formatDate(b.checkOut)],
           ["Guests", String(b.guests)],
-          ["Villa", villaName],
+          ["Unit", unitName],
           ["Language", languageNames[lang]],
         ]
       : [
-          ["Villa", villaName],
+          ["Unit", unitName],
           ["Check-in", formatDate(b.checkIn)],
           ["Check-out", formatDate(b.checkOut)],
           ["Nights", String(b.nights)],
@@ -55,7 +55,7 @@ function buildMessage(b: BookingRequest, lang: Locale, formKind: FormKind) {
           ["Language", languageNames[lang]],
         ];
 
-  const subject = `${formKind === "villa" ? "Booking request" : "Contact request"}: ${villaName}, ${formatDate(b.checkIn)} – ${formatDate(b.checkOut)}`;
+  const subject = `${formKind === "villa" ? "Booking request" : "Contact request"}: ${unitName}, ${formatDate(b.checkIn)} – ${formatDate(b.checkOut)}`;
 
   const text = [
     `${formKind === "villa" ? "New booking request" : "New contact request"} from the BroadView website`,

@@ -1,15 +1,16 @@
 import Image from "next/image";
 import { ArrowUpRight, CarFront, MapPin } from "lucide-react";
-import { attractions, contact } from "@/data/site";
+import { attractions } from "@/data/site";
 import { BodyText, Eyebrow, OutlineLink, PageContainer, SectionTitle } from "@/components/ui";
 import { getDictionary } from "@/i18n/server";
+import { getContact } from "@/lib/content/queries";
 import s from "./Location.module.css";
 import { asset } from "@/lib/assets";
 
 const maxMinutes = Math.max(...attractions.map((a) => a.minutes));
 
 export async function Location() {
-  const { t } = await getDictionary();
+  const [{ t }, contact] = await Promise.all([getDictionary(), getContact()]);
   return (
     <section id="location" className={s.location}>
       <PageContainer>

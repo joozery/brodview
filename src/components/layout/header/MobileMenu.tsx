@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Dialog, VisuallyHidden } from "radix-ui";
 import { ArrowUpRight, CalendarDays, Mail, Phone, X } from "lucide-react";
-import { contact, navLinks } from "@/data/site";
+import { navLinks } from "@/data/site";
 import { localePath } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
 import { Logo } from "../Logo";
@@ -13,7 +13,7 @@ import { LanguageToggle } from "./LanguageToggle";
 import s from "./Header.module.css";
 
 export function MobileMenu({ activeHref }: { activeHref: string }) {
-  const { lang, t } = useI18n();
+  const { lang, t, contact } = useI18n();
   const [open, setOpen] = useState(false);
   // where to scroll once the drawer has closed (the scroll lock blocks it while open)
   const pendingHref = useRef<string | null>(null);
