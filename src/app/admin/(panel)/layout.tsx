@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { bookingCounts } from "@/lib/admin/data";
 import s from "@/components/admin/layout/Layout.module.css";
 
+/** Placeholder while the session is checked; pages have their own loading.tsx. */
 function Loading() {
   return (
     <Flex align="center" justify="center" py="9">
@@ -18,7 +19,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const [admin, counts] = await Promise.all([requireAdmin(), bookingCounts()]);
   return (
     <AdminShell admin={admin} newBookings={counts.new}>
-      <Suspense fallback={<Loading />}>{children}</Suspense>
+      {children}
     </AdminShell>
   );
 }
